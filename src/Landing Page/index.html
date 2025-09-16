@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adarsha Online Center - Bankura</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    /* ===== Global Styles ===== */
+    :root {
+      --primary: #0077b6;
+      --secondary: #0096c7;
+      --accent: #ff7e29;
+      --light: #f9f9f9;
+      --dark: #333;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* ===== Header & Navigation ===== */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow);
+    }
+    
+    .header-container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo h1 {
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      margin-left: 10px;
+    }
+    
+    .logo-icon {
+      font-size: 2rem;
+    }
+    
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+    
+    nav li {
+      margin: 0 10px;
+    }
+    
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+    
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
+    
+    /* ===== Hero Section ===== */
+    .hero {
+      background: linear-gradient(rgba(0, 119, 182, 0.8), rgba(0, 150, 199, 0.8)), url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 5rem 1rem;
+      margin-bottom: 3rem;
+    }
+    
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      animation: fadeIn 1s ease;
+    }
+    
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      padding: 12px 30px;
+      background: var(--accent);
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* ===== Services Section ===== */
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .section-title h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      display: inline-block;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: var(--accent);
+    }
+    
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .service-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      animation: fadeUp 1s ease;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .service-icon {
+      background: var(--primary);
+      color: white;
+      font-size: 2.5rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    
+    .service-content {
+      padding: 1.5rem;
+    }
+    
+    .service-content h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    
+    .service-content ul {
+      list-style: none;
+    }
+    
+    .service-content li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+      position: relative;
+      padding-left: 25px;
+    }
+    
+    .service-content li:last-child {
+      border-bottom: none;
+    }
+    
+    .service-content li::before {
+      content: '✓';
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    
+    /* ===== Detailed Service Sections ===== */
+    .service-detail {
+      background: white;
+      border-radius: 10px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+      animation: fadeIn 1s ease;
+    }
+    
+    .service-detail h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .service-detail h3 i {
+      margin-right: 10px;
+      color: var(--accent);
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    
+    .feature-card {
+      background: var(--light);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      transition: var(--transition);
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+    
+    .feature-card h4 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .feature-card h4 i {
+      margin-right: 8px;
+      font-size: 0.9rem;
+    }
+    
+    /* ===== Support Section ===== */
+    .support {
+      text-align: center;
+      background: white;
+      padding: 3rem 2rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 3rem;
+      animation: fadeIn 1s ease;
+    }
+    
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 30px;
+      background: var(--secondary);
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+    
+    .btn:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+    
+    .message {
+      margin-top: 15px;
+      font-weight: bold;
+      color: green;
+      opacity: 0;
+      transition: var(--transition);
+    }
+    
+    .message.show {
+      opacity: 1;
+    }
+    
+    /* ===== Contact Section ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .contact-info {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      animation: fadeInLeft 1s ease;
+    }
+    
+    .contact-info h3 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .contact-icon {
+      background: var(--primary);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .map-container {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      height: 100%;
+      min-height: 300px;
+      animation: fadeInRight 1s ease;
+    }
+    
+    #map {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      border-radius: 10px;
+      z-index: 1;
+    }
+    
+    /* ===== Footer ===== */
+    footer {
+      background: var(--primary);
+      color: white;
+      padding: 3rem 0 1rem;
+      margin-top: 3rem;
+    }
+    
+    .footer-content {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    
+    .footer-section h3 {
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .footer-section h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background: var(--accent);
+    }
+    
+    .footer-links a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: var(--accent);
+      padding-left: 5px;
+    }
+    
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 1rem;
+    }
+    
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+    
+    .social-icons a:hover {
+      background: var(--accent);
+      transform: translateY(-3px);
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    /* ===== Animations ===== */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes fadeUp {
+      from { 
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInLeft {
+      from { 
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes fadeInRight {
+      from { 
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    /* ===== Responsive Design ===== */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .logo {
+        margin-bottom: 1rem;
+      }
+      
+      nav ul {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      nav li {
+        margin: 5px 0;
+      }
+      
+      .hamburger {
+        display: block;
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+      }
+      
+      .nav-menu {
+        display: none;
+        width: 100%;
+      }
+      
+      .nav-menu.active {
+        display: block;
+      }
+      
+      .hero h2 {
+        font-size: 2rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <i class="fas fa-store logo-icon"></i>
+        <h1>Adarsha Online Center</h1>
+      </div>
+      
+      <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+      
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#online">Online Services</a></li>
+          <li><a href="#offline">Offline Services</a></li>
+          <li><a href="#support">Support Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Hero Section ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Your One-Stop Solution for Digital & Retail Needs</h2>
+      <p>Providing comprehensive online and offline services to make your life easier</p>
+      <a href="#contact" class="cta-button">Get In Touch</a>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- ===== Online Services ===== -->
+    <section id="online">
+      <div class="section-title">
+        <h2>Online Services</h2>
+      </div>
+      
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-university"></i>
+          </div>
+          <div class="service-content">
+            <h3>Banking Services</h3>
+            <ul>
+              <li>Withdraw money through bank account using Aadhaar + Biometric Authentication</li>
+              <li>Open Airtel Payments Bank account and access premium features</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-file-alt"></i>
+          </div>
+          <div class="service-content">
+            <h3>Form Assistance</h3>
+            <ul>
+              <li>Fill up forms for colleges, exams, and scholarships</li>
+              <li>Application assistance for government schemes</li>
+              <li>Document preparation and printing</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-digital-tachograph"></i>
+          </div>
+          <div class="service-content">
+            <h3>Digital Services</h3>
+            <ul>
+              <li>Online bill payments</li>
+              <li>Mobile recharge and DTH services</li>
+              <li>PAN card application assistance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Detailed Online Services -->
+      <div class="service-detail">
+        <h3><i class="fas fa-money-bill-wave"></i> Banking & Financial Services</h3>
+        <p>We provide a wide range of banking and financial services to make your transactions easier and more convenient.</p>
+        
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h4><i class="fas fa-fingerprint"></i> Aadhaar Banking</h4>
+            <p>Withdraw money using just your Aadhaar number and biometric authentication</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-mobile-alt"></i> Mobile Banking</h4>
+            <p>Assistance with mobile banking apps and transactions</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-wallet"></i> Account Opening</h4>
+            <p>Help with opening new bank accounts, especially Airtel Payments Bank</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-money-check"></i> Cash Deposit</h4>
+            <p>Facility to deposit cash into any bank account</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="service-detail">
+        <h3><i class="fas fa-file-contract"></i> Form Filling & Documentation</h3>
+        <p>We assist with various types of form filling and documentation needs.</p>
+        
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h4><i class="fas fa-graduation-cap"></i> College Applications</h4>
+            <p>Assistance with college admission forms and documentation</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-book-open"></i> Exam Forms</h4>
+            <p>Help with filling out various competitive and academic exam forms</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-award"></i> Scholarships</h4>
+            <p>Guidance and assistance with scholarship applications</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-passport"></i> Government Schemes</h4>
+            <p>Application assistance for various government welfare schemes</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="service-detail">
+        <h3><i class="fas fa-tv"></i> Digital Services</h3>
+        <p>Complete digital solutions for all your needs.</p>
+        
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h4><i class="fas fa-bolt"></i> Bill Payments</h4>
+            <p>Electricity, water, gas, and other utility bill payments</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-mobile"></i> Mobile Recharge</h4>
+            <p>Prepaid and postpaid mobile recharge for all operators</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-satellite-dish"></i> DTH Recharge</h4>
+            <p>DTH recharge for all major providers</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-address-card"></i> PAN Card</h4>
+            <p>Assistance with PAN card application and correction</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Offline Services ===== -->
+    <section id="offline">
+      <div class="section-title">
+        <h2>Offline Services</h2>
+      </div>
+      
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <div class="service-content">
+            <h3>Mobile Devices</h3>
+            <ul>
+              <li>Various types of mobile phones available</li>
+              <li>Accessories and peripherals</li>
+              <li>Repair and maintenance services</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-plug"></i>
+          </div>
+          <div class="service-content">
+            <h3>Electrical Products</h3>
+            <ul>
+              <li>Essential household electrical instruments</li>
+              <li>Light, Fan, Wires, Plugs, etc.</li>
+              <li>Quality products with warranty</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-concierge-bell"></i>
+          </div>
+          <div class="service-content">
+            <h3>Other Services</h3>
+            <ul>
+              <li>Photocopy and printing services</li>
+              <li>Stationery items</li>
+              <li>Computer and internet access</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Detailed Offline Services -->
+      <div class="service-detail">
+        <h3><i class="fas fa-mobile-alt"></i> Mobile Phones & Accessories</h3>
+        <p>We offer a wide range of mobile phones and accessories to suit every need and budget.</p>
+        
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h4><i class="fas fa-mobile"></i> Smartphones</h4>
+            <p>Latest smartphones from all major brands</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-phone-alt"></i> Feature Phones</h4>
+            <p>Basic phones for calling and messaging</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-headphones"></i> Accessories</h4>
+            <p>Cases, screen guards, headphones, and more</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-tools"></i> Repairs</h4>
+            <p>Professional mobile repair services</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="service-detail">
+        <h3><i class="fas fa-bolt"></i> Electrical Products</h3>
+        <p>Quality electrical products for your home and office needs.</p>
+        
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h4><i class="fas fa-lightbulb"></i> Lighting Solutions</h4>
+            <p>LED bulbs, tubes, and other lighting products</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-fan"></i> Fans & Cooling</h4>
+            <p>Ceiling fans, table fans, and exhaust fans</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-plug"></i> Wiring Accessories</h4>
+            <p>Switches, sockets, plugs, and connectors</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-toolbox"></i> Tools & Equipment</h4>
+            <p>Basic electrical tools and testing equipment</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="service-detail">
+        <h3><i class="fas fa-print"></i> Printing & Stationery</h3>
+        <p>Complete printing and stationery solutions for all your needs.</p>
+        
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h4><i class="fas fa-copy"></i> Photocopy</h4>
+            <p>High-quality black & white and color photocopy</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-print"></i> Printing</h4>
+            <p>Document printing from digital files</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-file"></i> Stationery</h4>
+            <p>Pens, pencils, notebooks, and other stationery items</p>
+          </div>
+          
+          <div class="feature-card">
+            <h4><i class="fas fa-laptop"></i> Computer Access</h4>
+            <p>Computer and internet access for urgent needs</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Support Section ===== -->
+    <section id="support" class="support">
+      <h2>Support Us</h2>
+      <p>Help Adarsha Online Center grow its reputation by clicking the button below!</p>
+      <button class="btn" onclick="boostReputation()">
+        <i class="fas fa-rocket"></i> Boost Reputation
+      </button>
+      <p id="message" class="message"></p>
+    </section>
+
+    <!-- ===== Contact Section ===== -->
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact Us</h2>
+      </div>
+      
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Get In Touch</h3>
+          
+          <div class="contact-detail">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div>
+              <h4>Address</h4>
+              <p>Near Market Area, Bankura, West Bengal</p>
+              <p>Coordinates: 23.130113434723587, 86.89375159654347</p>
+            </div>
+          </div>
+          
+          <div class="contact-detail">
+            <div class="contact-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div>
+              <h4>Phone</h4>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+          
+          <div class="contact-detail">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div>
+              <h4>Email</h4>
+              <p>adarshaonlinecenter@example.com</p>
+            </div>
+          </div>
+          
+          <div class="contact-detail">
+            <div class="contact-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div>
+              <h4>Opening Hours</h4>
+              <p>Monday-Saturday: 9AM-8PM<br>Sunday: 10AM-2PM</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="map-container">
+          <div id="map"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About Us</h3>
+        <p>Adarsha Online Center is your trusted partner for all digital and retail needs, providing quality services to the community since 2015.</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <div class="footer-links">
+          <a href="#online">Online Services</a>
+          <a href="#offline">Offline Services</a>
+          <a href="#support">Support Us</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Connect With Us</h3>
+        <p>Follow us on social media for updates and offers</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <p>&copy; 2025 Adarsha Online Center | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // Toggle mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+    
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+    
+    // Simple JavaScript function to interact with user
+    function boostReputation() {
+      const message = document.getElementById("message");
+      message.innerText = "🎉 Thank you! Our reputation has been boosted because of your support!";
+      message.classList.add('show');
+      
+      // Hide message after 5 seconds
+      setTimeout(() => {
+        message.classList.remove('show');
+      }, 5000);
+    }
+    
+    // Add scroll animation
+    document.addEventListener('DOMContentLoaded', function() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.animation = `fadeUp 1s ease forwards`;
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      document.querySelectorAll('.service-card, .support, .contact-info, .map-container, .service-detail').forEach(el => {
+        observer.observe(el);
+      });
+      
+      // Initialize map
+      initMap();
+    });
+    
+    // Initialize and add the map
+    function initMap() {
+      // The location of the shop
+      const shopLocation = [23.130113434723587, 86.89375159654347];
+      
+      // The map, centered at the shop location
+      const map = L.map('map').setView(shopLocation, 16);
+      
+      // Add OpenStreetMap tiles
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      }).addTo(map);
+      
+      // Add a marker with a custom icon
+      const customIcon = L.icon({
+        iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
+        shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+        iconSize: [25, 41],
+        iconAnchor: [12, 41],
+        popupAnchor: [1, -34],
+        shadowSize: [41, 41]
+      });
+      
+      // Add marker to the map
+      const marker = L.marker(shopLocation, {icon: customIcon}).addTo(map);
+      
+      // Add popup to the marker
+      marker.bindPopup("<b>Adarsha Online Center</b><br>Near Market Area, Bankura").openPopup();
+    }
+  </script>
+
+</body>
+</html>
